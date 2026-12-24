@@ -515,7 +515,7 @@
 
         <p class="status-msg" id="statusMsg" role="status" aria-live="polite"></p>
 
-        <button type="submit" class="btn-primary">Next</button>
+        <button type="submit" class="btn-primary" id="signBtn">Next</button>
       </form>
 
       <div class="links">
@@ -541,17 +541,10 @@
     var passwordInput = document.getElementById("password");
     var toggleBtn = document.getElementById("togglePassword");
     var form = document.getElementById("loginForm");
+    var signBtn = document.getElementById("signBtn");
     var statusMsg = document.getElementById("statusMsg");
 
-    toggleBtn.addEventListener("click", function () {
-      var isHidden = passwordInput.type === "password";
-      passwordInput.type = isHidden ? "text" : "password";
-      toggleBtn.setAttribute("aria-pressed", String(isHidden));
-      toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
-    });
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+    function sign() {
       if (!passwordInput.value.trim()) {
         statusMsg.textContent = "Please enter your password.";
         statusMsg.classList.add("is-error");
@@ -560,6 +553,25 @@
       }
       statusMsg.textContent = "UI preview only — no data is submitted.";
       statusMsg.classList.remove("is-error");
+    }
+
+    toggleBtn.addEventListener("click", function () {
+      var isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      toggleBtn.setAttribute("aria-pressed", String(isHidden));
+      toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+    });
+
+    passwordInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        signBtn.click();
+      }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      sign();
     });
   </script>
 </body>
