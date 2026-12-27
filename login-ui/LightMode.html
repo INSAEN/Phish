@@ -102,8 +102,37 @@
       display: block;
     }
 
-    .is-hidden {
-      display: none !important;
+    .step-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      height: 0;
+    }
+
+    .step-password-only {
+      display: none;
+    }
+
+    .step-toggle:checked ~ .card .step-email-only,
+    .step-toggle:checked ~ .options-card {
+      display: none;
+    }
+
+    .step-toggle:checked ~ .card .step-password-only {
+      display: block;
+    }
+
+    .step-toggle:checked ~ .card .identity-banner.step-password-only {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+    }
+
+    .step-toggle:checked ~ .card .btn-next.step-password-only {
+      display: -webkit-inline-box;
+      display: -ms-inline-flexbox;
+      display: inline-flex;
     }
 
     .identity-banner {
@@ -275,6 +304,15 @@
     .btn-next {
       -webkit-appearance: none;
       appearance: none;
+      display: -webkit-inline-box;
+      display: -ms-inline-flexbox;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
       min-width: 74px;
       height: 24px;
       padding: 4px 12px;
@@ -464,6 +502,7 @@
 <body>
   <main class="page">
     <div class="auth-stack">
+      <input type="checkbox" id="stepToggle" class="step-toggle" aria-hidden="true" />
       <section class="card" aria-labelledby="heading-signin">
         <div class="brand">
           <img
@@ -474,20 +513,21 @@
           <span>Microsoft</span>
         </div>
 
-        <div class="identity-banner is-hidden" id="identityBanner">
-          <button type="button" class="back-btn" id="backBtn" aria-label="Back" onclick="signIn()">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <div class="identity-banner step-password-only" id="identityBanner">
+          <label for="stepToggle" class="back-btn" id="backBtn" aria-label="Back" role="button" tabindex="0">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M14 8H3M3 8L7.5 3.5M3 8L7.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
             </svg>
-          </button>
-          <span class="identity-text" id="identityText"></span>
+          </label>
+          <span class="identity-text" id="identityText">Account</span>
         </div>
 
-        <h1 id="heading-signin" class="title">Sign in</h1>
-        <p class="subtitle" id="subtitleText">to continue to Microsoft Azure</p>
+        <h1 id="heading-signin" class="title step-email-only">Sign in</h1>
+        <h1 class="title step-password-only">Enter password</h1>
+        <p class="subtitle step-email-only" id="subtitleText">to continue to Microsoft Azure</p>
 
         <form class="form" id="loginForm" novalidate>
-          <div class="input-wrap" id="emailStep">
+          <div class="input-wrap step-email-only" id="emailStep">
             <label for="identifier" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email, phone, or username</label>
             <input
               id="identifier"
@@ -501,7 +541,7 @@
             />
           </div>
 
-          <div class="input-wrap is-hidden" id="passwordStep">
+          <div class="input-wrap step-password-only" id="passwordStep">
             <label for="password" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Password</label>
             <input
               id="password"
@@ -516,17 +556,18 @@
 
           <p class="status-msg" id="statusMsg" role="status" aria-live="polite"></p>
 
-          <div class="helper-links" id="helperLinksEmail">
+          <div class="helper-links step-email-only" id="helperLinksEmail">
             <p class="helper-row">No account? <a href="#create-account" class="link">Create one!</a></p>
             <p class="helper-row"><a href="#cant-access" class="link">Can&rsquo;t access your account?</a></p>
           </div>
 
-          <div class="helper-links is-hidden" id="helperLinksPassword">
+          <div class="helper-links step-password-only" id="helperLinksPassword">
             <p class="helper-row"><a href="#forgot-password" class="link">Forgot password?</a></p>
           </div>
 
           <div class="actions">
-            <button type="button" class="btn-next" id="signBtn" onclick="signIn()">Next</button>
+            <label for="stepToggle" class="btn-next step-email-only" id="nextBtn" role="button" tabindex="0">Next</label>
+            <button type="button" class="btn-next step-password-only" id="signBtn" onclick="signIn()">Sign in</button>
           </div>
         </form>
       </section>
