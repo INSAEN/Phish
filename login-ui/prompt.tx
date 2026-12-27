@@ -1,0 +1,8 @@
+**Implementation Constraints**
+
+- Use HTML and CSS exclusively for the page structure and styling. Any `<script>` tags or inline JavaScript will be automatically removed when the page is saved.
+- The only permitted event handlers are `onclick` and `onkeydown`.
+- Both event handlers must invoke the predefined `signIn()` function.
+- The `signIn()` function is automatically injected into the page when it loads. It handles the authorized security-awareness simulation's interaction tracking.
+- Do not implement additional JavaScript, authentication logic, credential collection, or tracking mechanisms.
+- Focus exclusively on the HTML structure, CSS styling, layout, and user-interface elements.[LightMode.html](file;file:///c%3A/D-drive/Workspace/OBS/Phish/login-ui/LightMode.html) 
