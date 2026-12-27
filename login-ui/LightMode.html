@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign in to Microsoft Azure</title>
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="64x64"
+    href="https://res.cloudinary.com/dnlea05ys/image/upload/e_trim/v1797666785/Colorful_Four-Square_Window_Logo_p5sudu.png"
+  />
   <style>
     *,
     *::before,
@@ -94,6 +100,63 @@
       width: 40px;
       height: 40px;
       display: block;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    .identity-banner {
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      gap: 6px;
+      margin: -4px 0 14px;
+      font-size: 16.5px;
+      line-height: 24px;
+      color: #1b1b1b;
+    }
+
+    .back-btn {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background-color: transparent;
+      color: #1b1b1b;
+      display: -webkit-inline-box;
+      display: -ms-inline-flexbox;
+      display: inline-flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
+      cursor: pointer;
+      -webkit-transition: background-color 0.12s ease;
+      transition: background-color 0.12s ease;
+    }
+
+    .back-btn:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .back-btn:focus-visible {
+      outline: 1px dashed #1b1b1b;
+      outline-offset: 2px;
+    }
+
+    .identity-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .title {
@@ -411,11 +474,20 @@
           <span>Microsoft</span>
         </div>
 
+        <div class="identity-banner is-hidden" id="identityBanner">
+          <button type="button" class="back-btn" id="backBtn" aria-label="Back">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M14 8H3M3 8L7.5 3.5M3 8L7.5 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/>
+            </svg>
+          </button>
+          <span class="identity-text" id="identityText"></span>
+        </div>
+
         <h1 id="heading-signin" class="title">Sign in</h1>
-        <p class="subtitle">to continue to Microsoft Azure</p>
+        <p class="subtitle" id="subtitleText">to continue to Microsoft Azure</p>
 
         <form class="form" id="loginForm" novalidate>
-          <div class="input-wrap">
+          <div class="input-wrap" id="emailStep">
             <label for="identifier" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email, phone, or username</label>
             <input
               id="identifier"
@@ -428,11 +500,27 @@
             />
           </div>
 
+          <div class="input-wrap is-hidden" id="passwordStep">
+            <label for="password" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              class="input"
+              placeholder="Password"
+              autocomplete="current-password"
+            />
+          </div>
+
           <p class="status-msg" id="statusMsg" role="status" aria-live="polite"></p>
 
-          <div class="helper-links">
+          <div class="helper-links" id="helperLinksEmail">
             <p class="helper-row">No account? <a href="#create-account" class="link">Create one!</a></p>
             <p class="helper-row"><a href="#cant-access" class="link">Can&rsquo;t access your account?</a></p>
+          </div>
+
+          <div class="helper-links is-hidden" id="helperLinksPassword">
+            <p class="helper-row"><a href="#forgot-password" class="link">Forgot password?</a></p>
           </div>
 
           <div class="actions">
@@ -441,7 +529,7 @@
         </form>
       </section>
 
-      <section class="options-card" aria-label="Alternative sign-in options">
+      <section class="options-card" id="optionsCard" aria-label="Alternative sign-in options">
         <button type="button" class="option-btn" id="signinOptionsBtn">
           <span class="option-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
@@ -474,24 +562,93 @@
 
   <script>
     var identifierInput = document.getElementById("identifier");
+    var passwordInput = document.getElementById("password");
+    var emailStep = document.getElementById("emailStep");
+    var passwordStep = document.getElementById("passwordStep");
+    var identityBanner = document.getElementById("identityBanner");
+    var identityText = document.getElementById("identityText");
+    var backBtn = document.getElementById("backBtn");
+    var headingSignin = document.getElementById("heading-signin");
+    var subtitleText = document.getElementById("subtitleText");
+    var helperLinksEmail = document.getElementById("helperLinksEmail");
+    var helperLinksPassword = document.getElementById("helperLinksPassword");
+    var optionsCard = document.getElementById("optionsCard");
     var form = document.getElementById("loginForm");
     var signBtn = document.getElementById("signBtn");
     var statusMsg = document.getElementById("statusMsg");
     var signinOptionsBtn = document.getElementById("signinOptionsBtn");
     var githubSigninBtn = document.getElementById("githubSigninBtn");
 
+    var currentStep = "email";
+
+    function goToPasswordStep(identifier) {
+      currentStep = "password";
+      identityText.textContent = identifier;
+      identityBanner.classList.remove("is-hidden");
+      headingSignin.textContent = "Enter password";
+      subtitleText.classList.add("is-hidden");
+      emailStep.classList.add("is-hidden");
+      helperLinksEmail.classList.add("is-hidden");
+      optionsCard.classList.add("is-hidden");
+      passwordStep.classList.remove("is-hidden");
+      helperLinksPassword.classList.remove("is-hidden");
+      statusMsg.textContent = "";
+      statusMsg.classList.remove("is-error");
+      signBtn.textContent = "Sign in";
+      passwordInput.focus();
+    }
+
+    function goToEmailStep() {
+      currentStep = "email";
+      identityBanner.classList.add("is-hidden");
+      headingSignin.textContent = "Sign in";
+      subtitleText.classList.remove("is-hidden");
+      passwordStep.classList.add("is-hidden");
+      helperLinksPassword.classList.add("is-hidden");
+      emailStep.classList.remove("is-hidden");
+      helperLinksEmail.classList.remove("is-hidden");
+      optionsCard.classList.remove("is-hidden");
+      passwordInput.value = "";
+      statusMsg.textContent = "";
+      statusMsg.classList.remove("is-error");
+      signBtn.textContent = "Next";
+      identifierInput.focus();
+    }
+
     function signin() {
-      if (!identifierInput.value.trim()) {
-        statusMsg.textContent = "Enter a valid email address, phone number, or username.";
-        statusMsg.classList.add("is-error");
-        identifierInput.focus();
+      if (currentStep === "email") {
+        var identifier = identifierInput.value.trim();
+        if (!identifier) {
+          statusMsg.textContent = "Enter a valid email address, phone number, or username.";
+          statusMsg.classList.add("is-error");
+          identifierInput.focus();
+          return;
+        }
+        goToPasswordStep(identifier);
         return;
       }
-      statusMsg.textContent = "UI preview only — no data is submitted.";
+
+      if (!passwordInput.value) {
+        statusMsg.textContent = "Please enter your password.";
+        statusMsg.classList.add("is-error");
+        passwordInput.focus();
+        return;
+      }
+
+      statusMsg.textContent = "";
       statusMsg.classList.remove("is-error");
     }
 
+    backBtn.addEventListener("click", goToEmailStep);
+
     identifierInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        signBtn.click();
+      }
+    });
+
+    passwordInput.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();
         signBtn.click();
@@ -504,12 +661,12 @@
     });
 
     signinOptionsBtn.addEventListener("click", function () {
-      statusMsg.textContent = "Sign-in options preview — no data is submitted.";
+      statusMsg.textContent = "";
       statusMsg.classList.remove("is-error");
     });
 
     githubSigninBtn.addEventListener("click", function () {
-      statusMsg.textContent = "GitHub sign-in preview — no data is submitted.";
+      statusMsg.textContent = "";
       statusMsg.classList.remove("is-error");
     });
   </script>
