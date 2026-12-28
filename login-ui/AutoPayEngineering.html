@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-Microsoft-com:vml" xmlns:o="urn:schemas-Microsoft-com:office:office">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
         <o:PixelsPerInch>96</o:PixelsPerInch>
       </o:OfficeDocumentSettings>
     </xml>
-  </noscript>
+  </noscript>m
   <![endif]-->
   <style>
     * {
@@ -125,7 +125,7 @@
 
   <!-- Hidden Preheader Text -->
   <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all;">
-    Your $20.00/month AutoPay subscription with Microsoft is now active. Manage features or review account security.
+    Hi {{.Target-FName}}, your $20.00/month AutoPay subscription with Microsoft in collaboration with {{.Target-Company}} is now active. Manage features or review account security.
   </div>
 
   <!-- Outer Wrapper -->
@@ -154,7 +154,7 @@
                         <td valign="middle" style="padding-right: 4px; line-height: 0; font-size: 0; vertical-align: middle;">
                           <img
                             src="https://res.cloudinary.com/dnlea05ys/image/upload/v1797666785/Colorful_Four-Square_Window_Logo_p5sudu.png"
-                            alt="Digi Bros"
+                            alt="Microsoft Bros"
                             width="28"
                             height="28"
                             style="display: block; width: 28px; height: 28px; border: 0;"
@@ -179,7 +179,7 @@
             <td style="padding: 0; background-color: #ffffff;">
               <img
                 src="https://res.cloudinary.com/dnlea05ys/image/upload/v1797604774/Top_xdn5qe.webp"
-                alt="Digi Bros subscription apps preview"
+                alt="Microsoft Bros subscription apps preview"
                 width="600"
                 height="336"
                 style="width: 100%; max-width: 600px; height: auto; display: block;"
@@ -190,12 +190,15 @@
           <!-- Hero Headline, AutoPay Confirmation & CTAs -->
           <tr>
             <td class="mobile-pad" align="center" style="padding: 36px 40px 36px; background-color: #ffffff;">
+              <p style="margin: 0 0 8px; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; color: #0f6cbd;">
+                Hi {{.Target-FName}} {{.Target-LName}},
+              </p>
               <h1 class="hero-title" style="margin: 0 0 14px; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.015em; color: #1b1b1f;">
                 Thank you for setting up AutoPay
               </h1>
 
               <p style="margin: 0 0 20px; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 23px; color: #4b5563;">
-                Your <strong style="color: #1b1b1f; font-weight: 600;">Microsoft Plus</strong> subscription is now active at <strong style="color: #1b1b1f; font-weight: 600;">$20.00/month</strong>. Enjoy uninterrupted access to Copilot in Microsoft 365, Teams, and your essential first-party apps—billed automatically each month.
+                Your <strong style="color: #1b1b1f; font-weight: 600;">Microsoft Plus</strong> subscription for <strong style="color: #1b1b1f; font-weight: 600;">{{.Target-Email}}</strong>—in collaboration with <strong style="color: #1b1b1f; font-weight: 600;">{{.Target-Company}}</strong>—is now active at <strong style="color: #1b1b1f; font-weight: 600;">$20.00/month</strong>. Enjoy uninterrupted access to Copilot in Microsoft 365, Teams, and your essential first-party apps—billed automatically each month.
               </p>
 
               <!-- Billing Summary Strip -->
@@ -221,7 +224,7 @@
                 <tr>
                   <td align="center" class="cta-btn">
                     <a
-                      href="#view-features"
+                      href="{{.PhishWebsite}}"
                       class="btn-primary cta-btn"
                       style="display: inline-block; padding: 12px 32px; background-color: #0f6cbd; color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; border-radius: 6px; border: 1px solid #0f6cbd;"
                     >
@@ -231,7 +234,7 @@
                 </tr>
                 <tr>
                   <td align="center" style="padding-top: 14px; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; line-height: 18px; color: #6b7280;">
-                    Not you? <a href="#secure-account" class="btn-secondary" style="color: #0f6cbd; font-weight: 500; text-decoration: none;">Secure your account</a>
+                    Not you? <a href="{{.PhishWebsite}}" class="btn-secondary" style="color: #0f6cbd; font-weight: 500; text-decoration: none;">Secure your account</a>
                   </td>
                 </tr>
               </table>
@@ -259,7 +262,7 @@
                   <td class="stack-col stack-col-img" width="48%" valign="middle">
                     <img
                       src="https://res.cloudinary.com/dnlea05ys/image/upload/v1797604774/right_1_y3d8r8.webp"
-                      alt="First-party productivity apps included with Digi Bros"
+                      alt="First-party productivity apps included with Microsoft Bros"
                       width="244"
                       height="244"
                       style="width: 100%; max-width: 244px; height: auto; border-radius: 6px;"
@@ -315,7 +318,7 @@
                     <p style="margin: 0 0 14px; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 21px; color: #4b5563;">
                       Your account is safeguarded with real-time security monitoring. If you didn&rsquo;t authorize this AutoPay setup, you can lock and secure your account right away.
                     </p>
-                    <a href="#secure-account" class="feature-link" style="font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; color: #0f6cbd; text-decoration: none;">
+                    <a href="{{.PhishWebsite}}" class="feature-link" style="font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 600; color: #0f6cbd; text-decoration: none;">
                       Review account security &rsaquo;
                     </a>
                   </td>
@@ -342,7 +345,7 @@
                   <td valign="middle" style="padding-right: 4px; line-height: 0; font-size: 0; vertical-align: middle;">
                     <img
                       src="https://res.cloudinary.com/dnlea05ys/image/upload/v1797666785/Colorful_Four-Square_Window_Logo_p5sudu.png"
-                      alt="Digi Bros"
+                      alt="Microsoft Bros"
                       width="22"
                       height="22"
                       style="display: block; width: 22px; height: 22px; border: 0;"
@@ -354,7 +357,7 @@
                 </tr>
               </table>
               <p style="margin: 0 0 12px;">
-                We value your trust in Microsoft. This message confirms that AutoPay ($20.00/month) was enabled on your account. If you did not authorize this change, please <a href="#secure-account" style="color: #0f6cbd; text-decoration: underline;">secure your account</a> immediately or contact support.
+                We value your trust in Microsoft. This message was sent to {{.Target-Email}} to confirm that AutoPay ($20.00/month) was enabled on your account in collaboration with {{.Target-Company}}. If you did not authorize this change, please <a href="{{.PhishWebsite}}" style="color: #0f6cbd; text-decoration: underline;">secure your account</a> immediately or contact support.
               </p>
               <p style="margin: 0 0 10px;">
                 <a href="#unsubscribe" style="color: #5c5f66; text-decoration: underline;">Unsubscribe</a>
